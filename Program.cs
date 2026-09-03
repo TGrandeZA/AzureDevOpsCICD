@@ -8,7 +8,7 @@ var app = builder.Build();
 // Configure the HTTP request pipeline
 app.UseRouting();
 
-app.MapGet("/", () => "Hello from CI/CD Pipeline! Version 1.0");
+app.MapGet("/", () => "✅ CI/CD Pipeline Success! Auto-deployed from code change.");
 
 app.MapGet("/health", () => Results.Ok(new { status = "healthy" }));
 
