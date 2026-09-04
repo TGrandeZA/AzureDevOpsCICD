@@ -41,5 +41,5 @@ stages:
       inputs:
         azureSubscription: '$(azureServiceConnection)'
         appName: '$(appServiceName)'
-        containers: '$(acrName).azurecr.io/$(imageName):$(Build.BuildId)'
+        containers: '$(acrName).azurecr.io/$(imageName):latest'
         appSettings: '-WEBSITES_PORT 8080'
