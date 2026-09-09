@@ -7,7 +7,7 @@
 ## Table of Contents
 
 1. [Executive Summary](#executive-summary)
-2. [High-Level CI/CD Pipeline Flow](#High-Level CI/CD Pipeline Flow)
+2. [High-Level CICD Pipeline Flow](#high-level-cicd-pipeline-flow)
 3. [Technology Stack](#technology-stack)
 4. [Project Setup & Execution](#project-setup--execution)
 5. [Azure Resource Configuration](#azure-resource-configuration)
@@ -77,7 +77,8 @@ cicd-devops-app/
 ---
 ## High-Level CI/CD Pipeline Flow
 
-![[Pasted image 20260909184921.png]]
+<img width="1312" height="1199" alt="image" src="https://github.com/user-attachments/assets/b02ac5a4-8669-43cb-8565-5bce14307fb2" />
+
 
 ### Component Interaction
 
@@ -163,7 +164,8 @@ az account show --output table
 
 **Location selection:** Chose South Africa North since that's my geographic region (reduces latency for testing).
 
-![[Pasted image 20260908185642.png]]
+<img width="1884" height="880" alt="image" src="https://github.com/user-attachments/assets/3762b6cd-3e15-48a9-b0f0-446f5b7c7568" />
+
 
 ---
 
@@ -182,7 +184,8 @@ This section details **every Azure resource** created, their configuration, and 
 | **SKU** | Basic | Cheapest option (~$0.17/day); sufficient for learning |
 | **Admin User** | Enabled | Allows both automated and manual image pushes |
 | **Region** | South Africa North | Consistent with resource group |
-![[Pasted image 20260908185945.png]]
+<img width="1862" height="865" alt="image" src="https://github.com/user-attachments/assets/9e3d6036-a449-41c2-9d96-68837ca734b2" />
+
 #### ACR Configuration
 
 ```
@@ -214,9 +217,12 @@ Each image push creates a **tag**—a label for that specific version:
 
 **Why multiple tags?** Allows both historical tracking (Build #124 contains exactly this code) and convenience (latest = newest without remembering the number).
 
-![[Pasted image 20260908190136.png]]
+<img width="1902" height="903" alt="image" src="https://github.com/user-attachments/assets/19953e50-154f-4733-b64c-4c7ad4b028f2" />
 
-![[Pasted image 20260908190237.png]]
+
+<img width="1909" height="863" alt="image" src="https://github.com/user-attachments/assets/b3399936-fc03-4778-8cf3-717b30c9f763" />
+
+
 
 #### Manual Image Push Test
 
@@ -246,8 +252,10 @@ az acr repository show-tags --name acrciCDdemotm --repository cicd-devops-app
 **Resource Names:** 
 - Web App: `app-cicd-demo-tm`
 - Plan: `plan-cicd-demo`
-![[Pasted image 20260908190725.png]]
-![[Pasted image 20260908190809.png]]
+<img width="1901" height="895" alt="image" src="https://github.com/user-attachments/assets/c8cc9db3-68a8-43a8-a3ad-2dac709f16fc" />
+
+<img width="1894" height="897" alt="image" src="https://github.com/user-attachments/assets/ba799a8f-131d-467a-97e3-91194af73c37" />
+
 
 - Status: Running
 - URL: app-cicd-demo-tm.azurewebsites.net
@@ -316,7 +324,9 @@ When App Service needs to pull an image from ACR:
 3. App Service exchanges token with ACR
 4. ACR validates token and checks permissions
 5. ACR grants image access
-![[Pasted image 20260908191438.png]]
+
+<img width="1904" height="1009" alt="image" src="https://github.com/user-attachments/assets/3d188cc6-e3e9-42d8-b8fa-fc18d655c40a" />
+
 
 ---
 
@@ -348,7 +358,8 @@ az role assignment create \
 
 **RBAC principle:** Least privilege—services get only the permissions they need.
 
-![[Pasted image 20260908192213.png]]
+<img width="1622" height="86" alt="image" src="https://github.com/user-attachments/assets/1ef1d970-8c51-412c-b842-2f2b8833c496" />
+
 
 #### Verify Role Assignment
 
@@ -550,7 +561,8 @@ The pipeline is the **orchestrator** that automates the entire build-and-deploy 
 3. Created organization: **GrandeOps**
 4. Created project: **taku-devops** (Private visibility)
 
-![[Pasted image 20260908193739.png]]
+<img width="1911" height="916" alt="image" src="https://github.com/user-attachments/assets/fc62e6b7-d2a9-49f5-bd78-ff6123db5b3b" />
+
 
 #### Repository Setup
 
@@ -571,7 +583,8 @@ git commit -m "Initial commit: C# app with Dockerfile and pipeline"
 git push -u origin main
 ```
 
-![[Pasted image 20260908193811.png]]
+<img width="1916" height="898" alt="image" src="https://github.com/user-attachments/assets/98480ba6-058a-4595-a0ca-e464fc11bd14" />
+
 
 ### Service Connections
 
@@ -591,7 +604,8 @@ Service connections are **authentication credentials** that allow Azure DevOps t
 6. Service connection name: `acrServiceConnection`
 7. Save
 
-![[Pasted image 20260908193957.png]]
+<img width="1909" height="910" alt="image" src="https://github.com/user-attachments/assets/b9ca49a0-53de-4fba-b8e9-ddd8e68d25dc" />
+
 
 **What this connection does:**
 When the pipeline runs the Docker@2 task, it uses this connection to authenticate to ACR and push the image.
@@ -611,7 +625,8 @@ When the pipeline runs the Docker@2 task, it uses this connection to authenticat
 7. Service connection name: `azureServiceConnection`
 8. Save
 
-![[Pasted image 20260908194126.png]]
+<img width="1892" height="886" alt="image" src="https://github.com/user-attachments/assets/e033eeaa-a7b9-4c85-a73d-69d41f55386b" />
+
 
 **What this connection does:**
 When the pipeline runs the AzureWebAppContainer@1 task, it uses this connection to authenticate to Azure and update the App Service.
@@ -758,12 +773,7 @@ When I run `git push origin main`:
    ↓
 10. Total time: ~3.5 minutes
 ```
-
-![[Pasted image 20260908225844.png]]
-
-![[Pasted image 20260908225959.png]]
-
-![[Pasted image 20260908230241.png]]
+<img width="1912" height="904" alt="image" src="https://github.com/user-attachments/assets/ec8fd5cf-2bbb-476b-87c4-ce7ecbff0f30" />
 
 ---
 
@@ -1008,7 +1018,8 @@ This section walks through a complete deployment from code change to live update
 
 In `Program.cs` & `azure-pipelines.yml`, I changed the following:
 
-![[Pasted image 20260908233605.png]]
+<img width="1911" height="797" alt="image" src="https://github.com/user-attachments/assets/8d3a203e-f83e-478f-bd50-c24b7f2bda93" />
+
 
 ### Step 2: Commit and Push
 
@@ -1023,7 +1034,8 @@ git push origin main
 
 Azure DevOps webhook detects the push and immediately triggers the pipeline.
 
-![[Pasted image 20260908233858.png]]
+<img width="1914" height="739" alt="image" src="https://github.com/user-attachments/assets/ad005716-3bbe-4740-accb-a1333d15a7c2" />
+
 
 ### Step 4: Build Stage Executes
 
@@ -1034,7 +1046,8 @@ Build agent starts:
 4. Tags with Build ID (125)
 5. Pushes to ACR
 
-![[Pasted image 20260908234218.png]]
+<img width="1915" height="804" alt="image" src="https://github.com/user-attachments/assets/529ce91b-6cb1-44ba-944e-ad41e2110e9f" />
+
 
 ### Step 5: Deploy Stage Executes
 
@@ -1044,26 +1057,26 @@ Once build succeeds, deploy stage starts:
 3. Updates App Service configuration
 4. Container restarts
 
-![[Pasted image 20260908234306.png]]
+<img width="1913" height="900" alt="image" src="https://github.com/user-attachments/assets/ad50f45d-adfc-4041-bea2-ab1e753ef223" />
+
 
 ### Step 6: Check Email Notification 
 
-![[Pasted image 20260909190001.png]]
+<img width="1918" height="825" alt="image" src="https://github.com/user-attachments/assets/5a128020-3591-472f-9cc5-baeba02c9b6c" />
 
+<img width="1897" height="897" alt="image" src="https://github.com/user-attachments/assets/91360051-80c3-41b5-b035-eb872813fdb0" />
 
-![[Pasted image 20260909190157.png]]
 
 ### Step 7: Verify Live Update
 
+<img width="1820" height="817" alt="image" src="https://github.com/user-attachments/assets/ecfaafb2-bf13-489f-8541-f0f5b37f6c02" />
 
-![[Pasted image 20260908234508.png]]
 
 ### Step 8: Check ACR Repo to see the new image tag
 
 Check pipeline history to confirm which build is running:
 
-![[Pasted image 20260908234848.png]]
-
+<img width="1917" height="792" alt="image" src="https://github.com/user-attachments/assets/8eff1947-2e83-46ed-85aa-c371ea0641da" />
 
 
 ---
